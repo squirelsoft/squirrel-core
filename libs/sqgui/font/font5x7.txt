@@ -1,5 +1,5 @@
 # Squirrel-OS/2 graphics font, 5 x 7 (original design), shared with
-# squirelworks/squirrel-os2 tools/font5x7.txt so sqgui text looks the same
+# squirelsoft/squirrel-os2 tools/font5x7.txt so sqgui text looks the same
 # on the desktop and on Squirrel OS/2.
 # One glyph per line: the character's code in hex, then its seven rows,
 # top first, five columns each ('#' ink, '.' background).
