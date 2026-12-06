@@ -7,7 +7,9 @@ AR ?= ar
 PYTHON ?= python3
 BUILD = build
 FIXTURE = fixtures/parity.txt
-STATIONS = ../../squirrelsuica/data/StationCode.csv
+# Self-contained under libs/sqfelica (also required when this tree lives in
+# squirrelsoft-core without the SquirrelSuica app beside it).
+STATIONS = fixtures/StationCode.csv
 
 .PHONY: all test fixture check-fixture clean
 
@@ -25,12 +27,12 @@ $(BUILD)/libsqfelica.a: $(BUILD)/sqfelica.o
 $(BUILD)/test_sqfelica: tests/test_sqfelica.c $(BUILD)/libsqfelica.a
 	$(CC) $(CFLAGS) $< $(BUILD)/libsqfelica.a -o $@ -lm
 
-# Regenerate the parity fixture from squirrelsuica/felica_parse.py after an
+# Regenerate the parity fixture from tools/felica_parse.py after an
 # intentional parser change on either side.
 fixture:
 	$(PYTHON) -I tools/gen_fixture.py $(FIXTURE)
 
-# The committed fixture must match what felica_parse.py produces today.
+# The committed fixture must match what tools/felica_parse.py produces today.
 check-fixture: | $(BUILD)
 	$(PYTHON) -I tools/gen_fixture.py $(BUILD)/parity.txt
 	diff -u $(FIXTURE) $(BUILD)/parity.txt
