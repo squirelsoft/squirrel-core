@@ -156,7 +156,7 @@ size_t sqf_parse_waon_history(const uint8_t *blocks, size_t n,
 /* Station-table area (0..3) for a rail code, from the region byte. */
 int sqf_station_area(uint8_t region, uint8_t line, int for_exit);
 
-/* ---- Station table (squirrelsuica/data/StationCode.csv) ---- */
+/* ---- Station table (fixtures/StationCode.csv beside this library) ---- */
 
 typedef struct {
     uint8_t area, line, station;
